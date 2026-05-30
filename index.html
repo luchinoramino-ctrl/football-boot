@@ -86,6 +86,11 @@ nav a{
     cursor:pointer;
     font-size:16px;
     font-weight:700;
+    transition:.3s;
+}
+
+.btn:hover{
+    background:#00b85a;
 }
 
 .section{
@@ -113,6 +118,11 @@ nav a{
     cursor:pointer;
     background:#eee;
     font-weight:600;
+    transition:.3s;
+}
+
+.filter-btn:hover{
+    background:#ddd;
 }
 
 .filter-btn.active{
@@ -131,10 +141,12 @@ nav a{
     overflow:hidden;
     box-shadow:0 8px 25px rgba(0,0,0,.08);
     transition:.3s;
+    cursor:pointer;
 }
 
 .card:hover{
     transform:translateY(-10px);
+    box-shadow:0 15px 35px rgba(0,0,0,.15);
 }
 
 .card img{
@@ -150,6 +162,13 @@ nav a{
 .brand{
     color:#00d26a;
     font-weight:700;
+    font-size:12px;
+    text-transform:uppercase;
+}
+
+.card h3{
+    margin:8px 0;
+    font-size:18px;
 }
 
 .price{
@@ -164,6 +183,150 @@ footer{
     text-align:center;
     padding:40px;
     margin-top:80px;
+}
+
+/* Modal Styles */
+.modal{
+    display:none;
+    position:fixed;
+    z-index:2000;
+    left:0;
+    top:0;
+    width:100%;
+    height:100%;
+    background-color:rgba(0,0,0,.6);
+    animation:fadeIn .3s;
+}
+
+@keyframes fadeIn{
+    from{opacity:0;}
+    to{opacity:1;}
+}
+
+.modal-content{
+    background-color:#fff;
+    margin:5% auto;
+    padding:0;
+    border-radius:20px;
+    width:90%;
+    max-width:800px;
+    overflow:hidden;
+    display:flex;
+    animation:slideIn .3s;
+}
+
+@keyframes slideIn{
+    from{transform:translateY(-50px); opacity:0;}
+    to{transform:translateY(0); opacity:1;}
+}
+
+.modal-image{
+    width:50%;
+    height:400px;
+    object-fit:cover;
+}
+
+.modal-info{
+    width:50%;
+    padding:40px;
+    display:flex;
+    flex-direction:column;
+    justify-content:space-between;
+}
+
+.close{
+    position:absolute;
+    right:20px;
+    top:20px;
+    font-size:28px;
+    font-weight:bold;
+    cursor:pointer;
+    color:#111;
+    background:white;
+    width:40px;
+    height:40px;
+    border-radius:50%;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    transition:.3s;
+}
+
+.close:hover{
+    background:#eee;
+}
+
+.modal-brand{
+    color:#00d26a;
+    font-weight:700;
+    text-transform:uppercase;
+    font-size:12px;
+}
+
+.modal-title{
+    font-size:32px;
+    margin:15px 0;
+}
+
+.modal-price{
+    font-size:28px;
+    font-weight:800;
+    color:#00d26a;
+    margin:20px 0;
+}
+
+.modal-description{
+    color:#666;
+    line-height:1.6;
+    margin-bottom:30px;
+}
+
+.modal-specs{
+    margin:20px 0;
+    font-size:14px;
+}
+
+.modal-specs p{
+    margin:8px 0;
+    color:#666;
+}
+
+.modal-btn{
+    background:#00d26a;
+    color:white;
+    padding:15px 35px;
+    border:none;
+    border-radius:50px;
+    cursor:pointer;
+    font-size:16px;
+    font-weight:700;
+    width:100%;
+    transition:.3s;
+}
+
+.modal-btn:hover{
+    background:#00b85a;
+}
+
+@media (max-width:768px){
+    .modal-content{
+        flex-direction:column;
+        width:95%;
+    }
+    
+    .modal-image{
+        width:100%;
+        height:300px;
+    }
+    
+    .modal-info{
+        width:100%;
+        padding:30px;
+    }
+    
+    .modal-title{
+        font-size:24px;
+    }
 }
 </style>
 </head>
@@ -204,8 +367,8 @@ footer{
 
     <div class="products">
 
-        <div class="card nike">
-            <img src="https://images.unsplash.com/photo-1542291026-7eec264c27ff?auto=format&fit=crop&w=800&q=80">
+        <div class="card nike" onclick="openModal('Nike', 'Mercurial Vapor 15', '€289', 'https://images.unsplash.com/photo-1625239bdc4e6d1d7c7fc7f5a3c7e4b5?auto=format&fit=crop&w=800&q=80', 'Scarpa velocità estrema Nike Mercurial Vapor 15. Perfetta per gli attaccanti che cercano massima accelerazione e scatto.', 'Peso: 168g | Superficie: Tutti i campi | Tecnologia: Zoom Air')">
+            <img src="https://images.unsplash.com/photo-1625239bdc4e6d1d7c7fc7f5a3c7e4b5?auto=format&fit=crop&w=800&q=80" alt="Nike Mercurial">
             <div class="card-content">
                 <div class="brand">Nike</div>
                 <h3>Mercurial Vapor</h3>
@@ -213,8 +376,8 @@ footer{
             </div>
         </div>
 
-        <div class="card adidas">
-            <img src="https://images.unsplash.com/photo-1600185365483-26d7a4cc7519?auto=format&fit=crop&w=800&q=80">
+        <div class="card adidas" onclick="openModal('Adidas', 'Predator Elite', '€279', 'https://images.unsplash.com/photo-1542291026-7eec264c27ff?auto=format&fit=crop&w=800&q=80', 'Scarpa di controllo Adidas Predator Elite. Ideale per i centrocampisti che hanno bisogno di precisione e controllo palla.', 'Peso: 175g | Superficie: Erba naturale | Tecnologia: Controlskin')">
+            <img src="https://images.unsplash.com/photo-1542291026-7eec264c27ff?auto=format&fit=crop&w=800&q=80" alt="Adidas Predator">
             <div class="card-content">
                 <div class="brand">Adidas</div>
                 <h3>Predator Elite</h3>
@@ -222,8 +385,8 @@ footer{
             </div>
         </div>
 
-        <div class="card puma">
-            <img src="https://images.unsplash.com/photo-1543508282-6319a3e2621f?auto=format&fit=crop&w=800&q=80">
+        <div class="card puma" onclick="openModal('Puma', 'Future Ultimate', '€249', 'https://images.unsplash.com/photo-1600185365483-26d7a4cc7519?auto=format&fit=crop&w=800&q=80', 'Scarpa versatile Puma Future Ultimate. La scelta perfetta per giocatori che cercano equilibrio tra velocità e controllo.', 'Peso: 172g | Superficie: Erba sintetica | Tecnologia: FUTURETM')">
+            <img src="https://images.unsplash.com/photo-1600185365483-26d7a4cc7519?auto=format&fit=crop&w=800&q=80" alt="Puma Future">
             <div class="card-content">
                 <div class="brand">Puma</div>
                 <h3>Future Ultimate</h3>
@@ -231,8 +394,8 @@ footer{
             </div>
         </div>
 
-        <div class="card mizuno">
-            <img src="https://images.unsplash.com/photo-1560769629-975ec94e6a86?auto=format&fit=crop&w=800&q=80">
+        <div class="card mizuno" onclick="openModal('Mizuno', 'Morelia Neo IV', '€259', 'https://images.unsplash.com/photo-1560769629-975ec94e6a86?auto=format&fit=crop&w=800&q=80', 'Scarpa classica Mizuno Morelia Neo IV. Costruita per la precisione e il tocco di palla, amata dai difensori e centrocampisti.', 'Peso: 168g | Superficie: Erba naturale | Tecnologia: Mizuno Carbon')">
+            <img src="https://images.unsplash.com/photo-1560769629-975ec94e6a86?auto=format&fit=crop&w=800&q=80" alt="Mizuno Morelia">
             <div class="card-content">
                 <div class="brand">Mizuno</div>
                 <h3>Morelia Neo IV</h3>
@@ -243,32 +406,69 @@ footer{
     </div>
 </section>
 
+<!-- Modal -->
+<div id="productModal" class="modal">
+    <div class="modal-content">
+        <span class="close" onclick="closeModal()">&times;</span>
+        <img id="modalImage" class="modal-image" src="" alt="Prodotto">
+        <div class="modal-info">
+            <div>
+                <div class="modal-brand" id="modalBrand"></div>
+                <h2 class="modal-title" id="modalTitle"></h2>
+                <div class="modal-price" id="modalPrice"></div>
+                <p class="modal-description" id="modalDescription"></p>
+                <div class="modal-specs" id="modalSpecs"></div>
+            </div>
+            <button class="modal-btn">Aggiungi al carrello</button>
+        </div>
+    </div>
+</div>
+
 <footer>
     © 2026 FootballBoots Store - Tutti i migliori brand di scarpe da calcio.
 </footer>
 
 <script>
 function filterProducts(brand){
+    document.querySelectorAll('.filter-btn').forEach(btn=>{
+        btn.classList.remove('active');
+    });
 
-document.querySelectorAll('.filter-btn').forEach(btn=>{
-btn.classList.remove('active');
-});
+    event.target.classList.add('active');
 
-event.target.classList.add('active');
-
-document.querySelectorAll('.card').forEach(card=>{
-
-if(brand === 'all'){
-card.style.display='block';
-}
-else{
-card.style.display =
-card.classList.contains(brand)
-? 'block'
-: 'none';
+    document.querySelectorAll('.card').forEach(card=>{
+        if(brand === 'all'){
+            card.style.display='block';
+        }
+        else{
+            card.style.display = card.classList.contains(brand) ? 'block' : 'none';
+        }
+    });
 }
 
-});
+function openModal(brand, title, price, image, description, specs){
+    const modal = document.getElementById('productModal');
+    document.getElementById('modalBrand').textContent = brand;
+    document.getElementById('modalTitle').textContent = title;
+    document.getElementById('modalPrice').textContent = price;
+    document.getElementById('modalImage').src = image;
+    document.getElementById('modalDescription').textContent = description;
+    document.getElementById('modalSpecs').textContent = specs;
+    modal.style.display = 'block';
+    document.body.style.overflow = 'hidden';
+}
+
+function closeModal(){
+    const modal = document.getElementById('productModal');
+    modal.style.display = 'none';
+    document.body.style.overflow = 'auto';
+}
+
+window.onclick = function(event){
+    const modal = document.getElementById('productModal');
+    if(event.target === modal){
+        closeModal();
+    }
 }
 </script>
 
